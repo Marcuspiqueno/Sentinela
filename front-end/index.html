@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Hospitalar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="img">
+            <img src="Gemini_Generated_Image_vhtsh0vhtsh0vhts.jpg"
+                 alt="Logo Sistema Hospitalar"
+                 width="400"
+                 height="200">
+        </div>
+
+        <input id="usuarios" placeholder="Usuário">
+        <input id="senha" type="password" placeholder="Senha">
+
+        <button type="button" onclick="login()">Entrar</button>
+    </div>
+
+    <script>
+        function login() {
+            const usuario = document.getElementById("usuarios").value.trim();
+            const senha = document.getElementById("senha").value;
+
+            fetch("/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ usuario, senha })
+            })
+            .then(r => {
+                if (!r.ok) throw new Error("Login inválido");
+                return r.json();
+            })
+            .then(data => {
+                if (data.tipo === "triagem") {
+                    location.href = "triagem.html";
+                } else if (data.tipo === "medico") {
+                    location.href = "medico.html";
+                } else if (data.tipo === "atendimento") {
+                    location.href = "atendimento.html";
+                } else if (data.tipo === "alta") {
+                    location.href = "alta.html";
+                } else {
+                    alert("Tipo de usuário desconhecido");
+                }
+            })
+            .catch(err => {
+                if (err.message === "Login inválido") {
+                    alert("Usuário ou senha incorretos");
+                } else {
+                    alert("Erro ao conectar com o servidor");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

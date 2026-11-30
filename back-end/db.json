@@ -1,0 +1,286 @@
+{
+  "usuarios": [
+    {
+      "usuario": "triagem",
+      "senha": "123",
+      "tipo": "triagem"
+    },
+    {
+      "usuario": "medico",
+      "senha": "123",
+      "tipo": "medico"
+    },
+    {
+      "usuario": "atendimento",
+      "senha": "123",
+      "tipo": "atendimento"
+    },
+    {
+      "usuario": "alta",
+      "senha": "123",
+      "tipo": "alta"
+    }
+  ],
+  "pacientes": [
+    {
+      "id": 1786980931006,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-08-17T15:35:31.006Z"
+    },
+    {
+      "id": 1795186444447,
+      "nome": "luiz",
+      "cpf": "093222222",
+      "tipo": "Convenio",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-20T14:54:04.447Z"
+    },
+    {
+      "id": 1795186598925,
+      "nome": "luiz",
+      "cpf": "1233213",
+      "tipo": "Particular",
+      "status": "em_triagem",
+      "createdAt": "2026-11-20T14:56:38.925Z"
+    },
+    {
+      "id": 1795186601236,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-11-20T14:56:41.236Z"
+    },
+    {
+      "id": 1795186789693,
+      "nome": "luiz",
+      "cpf": "22222222222",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T14:59:49.693Z"
+    },
+    {
+      "id": 1795186791557,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T14:59:51.557Z"
+    },
+    {
+      "id": 1795186792757,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T14:59:52.757Z"
+    },
+    {
+      "id": 1795186792949,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T14:59:52.949Z"
+    },
+    {
+      "id": 1795186793077,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T14:59:53.077Z"
+    },
+    {
+      "id": 1795187069266,
+      "nome": "luiz",
+      "cpf": "222222222222222",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T15:04:29.266Z"
+    },
+    {
+      "id": 1795187071097,
+      "nome": "",
+      "cpf": "",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T15:04:31.097Z"
+    },
+    {
+      "id": 1795192549666,
+      "nome": "luiz",
+      "cpf": "1222232313",
+      "tipo": "Convenio",
+      "status": "triagem",
+      "createdAt": "2026-11-20T16:35:49.666Z"
+    },
+    {
+      "id": 1795192952599,
+      "nome": "luiz",
+      "cpf": "222222222",
+      "tipo": "Particular",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-20T16:42:32.599Z"
+    },
+    {
+      "id": 1795193338482,
+      "nome": "luiz",
+      "cpf": "2222222222",
+      "tipo": "Convenio",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-20T16:48:58.482Z"
+    },
+    {
+      "id": 1795997823407,
+      "nome": "luiz",
+      "cpf": "222222222",
+      "tipo": "Particular",
+      "status": "triagem",
+      "createdAt": "2026-11-30T00:17:03.407Z"
+    },
+    {
+      "id": 1796069557931,
+      "nome": "uhh",
+      "cpf": "777",
+      "tipo": "Particular",
+      "status": "aguardando_medico",
+      "createdAt": "2026-11-30T20:12:37.931Z"
+    }
+  ],
+  "triagens": [
+    {
+      "id": 1795193371366,
+      "pacienteId": "1795186444447",
+      "nome": "luiz",
+      "sintomas": "outros",
+      "temperatura": 1.7,
+      "alergia": "dipirona",
+      "risco": "verde",
+      "status": "em_consulta"
+    },
+    {
+      "id": 1795997875372,
+      "pacienteId": "1795193338482",
+      "nome": "luiz",
+      "sintomas": "outros",
+      "temperatura": 2.2,
+      "alergia": "dipirona",
+      "risco": "verde",
+      "status": "em_consulta"
+    },
+    {
+      "id": 1796001793961,
+      "pacienteId": "1795192952599",
+      "nome": "luiz",
+      "sintomas": "tosse",
+      "temperatura": 1.9,
+      "alergia": "dipirona",
+      "risco": "verde",
+      "status": "em_consulta"
+    },
+    {
+      "id": 1796069592496,
+      "pacienteId": "1796069557931",
+      "nome": "uhh",
+      "sintomas": "outros",
+      "temperatura": 1.5,
+      "alergia": "dipirona",
+      "risco": "verde",
+      "status": "atendido"
+    }
+  ],
+  "consultas": [
+    {
+      "id": 1795193438358,
+      "pacienteId": "1795193371366",
+      "paciente": "luiz",
+      "diagnostico": "fembre",
+      "medicacao": "Dipirona",
+      "obs": "",
+      "createdAt": "2026-11-20T16:50:38.358Z"
+    },
+    {
+      "id": 1796069672456,
+      "pacienteId": "1796069592496",
+      "paciente": "uhh",
+      "diagnostico": "mSS",
+      "medicacao": "Paracetamol",
+      "obs": "222",
+      "createdAt": "2026-11-30T20:14:32.456Z"
+    }
+  ],
+  "medicamentos": [
+    {
+      "nome": "Paracetamol",
+      "quantidade": 65,
+      "id": 1796069539006
+    },
+    {
+      "nome": "Dipirona",
+      "quantidade": 38,
+      "id": 1796069539007
+    },
+    {
+      "nome": "Ibuprofeno",
+      "quantidade": 30,
+      "id": 1796069539008
+    },
+    {
+      "nome": "Amoxicilina",
+      "quantidade": 20,
+      "id": 1796069539009
+    }
+  ],
+  "altas": [],
+  "atestados": [],
+  "tv": {
+    "chamadaAtual": {
+      "id": 1796069599280,
+      "paciente": "uhh",
+      "localTipo": "CONSULTORIO",
+      "localNumero": "02"
+    },
+    "historico": [
+      {
+        "id": 1796069599280,
+        "paciente": "uhh",
+        "localTipo": "CONSULTORIO",
+        "localNumero": "02"
+      },
+      {
+        "id": 1796069568786,
+        "paciente": "uhh",
+        "localTipo": "GUICHE",
+        "localNumero": "01"
+      },
+      {
+        "id": 1796001832869,
+        "paciente": "luiz",
+        "localTipo": "CONSULTORIO",
+        "localNumero": "02"
+      },
+      {
+        "id": 1796001778910,
+        "paciente": "luiz",
+        "localTipo": "GUICHE",
+        "localNumero": "01"
+      },
+      {
+        "id": 1795997891167,
+        "paciente": "luiz",
+        "localTipo": "CONSULTORIO",
+        "localNumero": "02"
+      },
+      {
+        "id": 1795997857138,
+        "paciente": "luiz",
+        "localTipo": "GUICHE",
+        "localNumero": "01"
+      }
+    ]
+  }
+}

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atendimento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+    <nav class="nav-tabs" aria-label="Navegação do sistema">
+      <a class="nav-tab" href="atendimento.html">Atendimento</a>
+      <a class="nav-tab" href="triagem.html">Triagem</a>
+      <a class="nav-tab" href="medico.html">Médico</a>
+      <a class="nav-tab" href="medicacoes.html">Medicações</a>
+      <a class="nav-tab" href="alta.html">Alta</a>
+      <a class="nav-tab" href="almoxarifado.html">Almoxarifado</a>
+      <a class="nav-tab nav-tab-tv" href="tv.html" target="_blank">TV</a>
+    </nav>
+
+        <h2>Atendimento</h2>
+
+        <input id="nome" placeholder="Nome do paciente">
+        <input id="cpf" placeholder="CPF">
+
+        <select id="tipo">
+            <option value="Convenio">Convênio</option>
+            <option value="Particular">Particular</option>
+        </select>
+
+        <button id="btnCadastrar" type="button" onclick="cadastrar()">Cadastrar Paciente</button>
+
+        <p id="mensagem"></p>
+    </div>
+
+    <script>
+        let enviando = false;
+
+        function cadastrar() {
+            if (enviando) return;
+
+            const nome = document.getElementById("nome").value.trim();
+            const cpf = document.getElementById("cpf").value.trim();
+            const tipo = document.getElementById("tipo").value;
+            const mensagem = document.getElementById("mensagem");
+            const btn = document.getElementById("btnCadastrar");
+
+            if (!nome || !cpf) {
+                mensagem.innerText = "Preencha nome e CPF antes de cadastrar.";
+                return;
+            }
+
+            enviando = true;
+            btn.disabled = true;
+
+            fetch("/atendimento", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ nome, cpf, tipo })
+            })
+            .then(async r => {
+                const data = await r.json();
+                if (!r.ok) throw new Error(data.erro || "Erro ao cadastrar");
+                return data;
+            })
+            .then(() => {
+                mensagem.innerText = "Paciente enviado para triagem";
+                document.getElementById("nome").value = "";
+                document.getElementById("cpf").value = "";
+            })
+            .catch(err => {
+                mensagem.innerText = "Erro: " + err.message;
+            })
+            .finally(() => {
+                enviando = false;
+                btn.disabled = false;
+            });
+        }
+    </script>
+</body>
+</html>

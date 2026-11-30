@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alta Hospitalar</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+        <div class="container">
+    <nav class="nav-tabs" aria-label="Navegação do sistema">
+      <a class="nav-tab" href="atendimento.html">Atendimento</a>
+      <a class="nav-tab" href="triagem.html">Triagem</a>
+      <a class="nav-tab" href="medico.html">Médico</a>
+      <a class="nav-tab" href="medicacoes.html">Medicações</a>
+      <a class="nav-tab" href="alta.html">Alta</a>
+      <a class="nav-tab" href="almoxarifado.html">Almoxarifado</a>
+      <a class="nav-tab nav-tab-tv" href="tv.html" target="_blank">TV</a>
+    </nav>
+
+        <h2>Alta Hospitalar</h2>
+
+        <!-- Lista de pacientes que aguardam liberação -->
+        <div id="lista"></div>
+
+        <br>
+
+        <!-- Volta para o painel médico -->
+        <button onclick="voltarMedico()">Voltar para Médico</button>
+    </div>
+
+    <script>
+        // Busca os pacientes que estão aguardando alta
+        function carregarAltas() {
+            fetch("/alta")
+                .then(r => r.json())
+                .then(data => {
+                    const div = document.getElementById("lista");
+                    div.innerHTML = "";
+
+                    // Exibe cada paciente aguardando liberação
+                    data.forEach(a => {
+                        div.innerHTML += `
+                            <div>
+                                <h3>${a.paciente}</h3>
+                                <b>Diagnóstico:</b> ${a.diagnostico}<br>
+                                <b>Observação:</b> ${a.observacao || ""}<br><br>
+
+                                <button onclick="liberar(${a.id})">
+                                    Liberar Paciente
+                                </button>
+
+                                <hr>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        // Libera o paciente e remove a alta da lista
+        function liberar(id) {
+            fetch("/alta/" + id, {
+                method: "DELETE"
+            })
+            .then(r => r.json())
+            .then(data => {
+                alert("Paciente liberado");
+                carregarAltas();
+            });
+        }
+
+        // Volta para o painel médico
+        function voltarMedico() {
+            location.href = "medico.html";
+        }
+
+        // Carrega a lista assim que a página abre
+        carregarAltas();
+    </script>
+</body>
+</html>
+

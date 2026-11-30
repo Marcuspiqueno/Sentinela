@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mídia Indoor // CRT</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    body {
+      background-color: #0c100c;
+      color: #c8e6c9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .tv-container {
+      display: flex;
+      width: 95vw;
+      height: 90vh;
+      gap: 18px;
+    }
+
+    .left-panel {
+      display: flex;
+      flex-direction: column;
+      width: 35%;
+      gap: 18px;
+    }
+
+    .right-panel {
+      display: flex;
+      flex-direction: column;
+      width: 65%;
+      gap: 18px;
+    }
+
+    .box {
+      background-color: #161b16;
+      border: 2px solid #6c8c6d;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    }
+
+    .box-title {
+      color: #9be89e;
+      font-size: 2vw;
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+
+    .local-box {
+      flex: 1;
+    }
+
+    .local-number {
+      color: #ffd54f;
+      font-size: 8vw;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    .history-box {
+      flex: 1;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    .history-box .box-title {
+      font-size: 1.6vw;
+      align-self: center;
+    }
+
+    #history-list {
+      list-style: none;
+      width: 100%;
+      color: #a5d6a7;
+      font-size: 1.4vw;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    #history-list li {
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #394d3a;
+      padding-bottom: 5px;
+    }
+
+    .patient-box {
+      flex: 3;
+    }
+
+    .patient-name {
+      color: #ff6b6b;
+      font-size: 5.5vw;
+      font-weight: bold;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .logo-box {
+      flex: 1;
+    }
+
+    .logo-text {
+      color: #9be89e;
+      font-size: 3vw;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    @keyframes flash {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    .flash {
+      animation: flash 0.5s ease 3;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="tv-container">
+    <div class="left-panel">
+      <div class="box local-box">
+        <div class="box-title" id="local-tipo">SALA</div>
+        <div class="local-number" id="local-numero">--</div>
+      </div>
+
+      <div class="box history-box">
+        <div class="box-title">ÚLTIMAS CHAMADAS</div>
+        <ul id="history-list"></ul>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="box patient-box">
+        <div class="box-title">PACIENTE</div>
+        <div class="patient-name" id="patient-name">AGUARDANDO...</div>
+      </div>
+
+      <div class="box logo-box">
+        <div class="logo-text">Sistema Hospitalar</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let ultimoId = null;
+
+    function atualizar() {
+      fetch("/tv/chamada")
+        .then(r => r.json())
+        .then(data => {
+          const chamada = data.chamada;
+          const historico = data.historico || [];
+
+          if (chamada) {
+            document.getElementById("local-tipo").innerText = chamada.localTipo || "SALA";
+            document.getElementById("local-numero").innerText = chamada.localNumero || "--";
+            document.getElementById("patient-name").innerText = chamada.paciente || "AGUARDANDO...";
+
+            if (chamada.id !== ultimoId) {
+              ultimoId = chamada.id;
+              const patientBox = document.querySelector(".patient-box");
+              patientBox.classList.remove("flash");
+              void patientBox.offsetWidth;
+              patientBox.classList.add("flash");
+            }
+          }
+
+          const list = document.getElementById("history-list");
+          list.innerHTML = "";
+          historico.slice(0, 4).forEach(h => {
+            const li = document.createElement("li");
+            const tipo = h.localTipo ? h.localTipo.substring(0, 4) : "GUIC";
+            li.innerText = `${tipo}. ${h.localNumero} - ${h.paciente}`;
+            list.appendChild(li);
+          });
+        })
+        .catch(err => console.error("Erro ao atualizar TV:", err));
+    }
+
+    atualizar();
+    setInterval(atualizar, 2000);
+  </script>
+</body>
+</html>

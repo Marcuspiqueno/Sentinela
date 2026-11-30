@@ -1,0 +1,385 @@
+/* Paleta de Cores e Fundo */
+/* =========================================================
+   TEMA — COMPUTADOR ANTIGO (RETRO CRT / TERMINAL DOS)
+   Fósforo Verde/Âmbar • Bordas de Janela • Scanlines • Monospace
+   ========================================================= */
+
+/* Paleta de Cores e Fundo */
+body {
+    background-color: #101410;
+    color: #c8e6c9;
+    font-family: 'Courier New', Courier, 'Lucida Console', monospace;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    /* Grade sutil de monitor CRT */
+    background-image:
+        radial-gradient(circle at center,
+            rgba(65, 110, 65, 0.14) 0%,
+            rgba(16, 20, 16, 0.92) 85%,
+            #080a08 100%);
+
+    min-height: 100vh;
+}
+
+/* Imagens com aspecto de tela antiga */
+img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    border: 2px solid #5a7a5c;
+    background-color: #0b0e0b;
+    padding: 6px;
+    box-shadow: 0 0 12px rgba(100, 180, 100, 0.15);
+    filter:
+        contrast(115%)
+        brightness(90%)
+        sepia(15%)
+        hue-rotate(55deg);
+}
+
+/* Container Principal (Janela de Terminal / Gabinete Retrô) */
+.container {
+    background-color: #161b16;
+    border: 2px solid #6c8c6d;
+    padding: 26px;
+    width: 100%;
+    max-width: 540px;
+
+    /* Moldura dupla clássica de sistemas antigos */
+    box-shadow:
+        0 0 0 3px #101410,
+        0 0 0 5px #384939,
+        0 12px 30px rgba(0, 0, 0, 0.85),
+        inset 0 0 25px rgba(0, 0, 0, 0.55);
+
+    position: relative;
+}
+
+/* Barra superior estilo sistema operacional retrô */
+.container::before {
+    content: "[ SYS-HOSP v1.988 // CRT-MODE ]";
+    display: block;
+    background-color: #263627;
+    color: #a5d6a7;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 5px 10px;
+    margin: -26px -26px 20px -26px;
+    border-bottom: 2px solid #6c8c6d;
+}
+
+/* =========================================================
+   TÍTULOS
+   ========================================================= */
+
+h2,
+h3 {
+    text-align: center;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: bold;
+
+    color: #9be89e;
+    background-color: #1d261d;
+    border: 1px solid #4e6b50;
+    padding: 10px 12px;
+    margin-top: 10px;
+
+    text-shadow: 0 0 6px rgba(120, 220, 120, 0.25);
+}
+
+.container h3 {
+    font-size: 0.95rem;
+    color: #e0c068;
+    background-color: #1f2219;
+    border-color: #6e6238;
+    margin-top: 20px;
+    text-shadow: 0 0 5px rgba(224, 192, 104, 0.2);
+}
+
+/* =========================================================
+   INPUTS / SELECTS (Campos de Linha de Comando / Formulário)
+   ========================================================= */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    margin: 8px 0;
+
+    background-color: #0b0e0b;
+    border: 1px solid #4c664d;
+    border-left: 4px solid #7fa681;
+
+    color: #b9f6ca;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+    outline: none;
+
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7);
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #566e57;
+}
+
+input[readonly] {
+    background-color: #121712;
+    color: #88a889;
+    border-style: dashed;
+}
+
+/* Foco com brilho de fósforo */
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #a5d6a7;
+    border-left-color: #ffd54f;
+    background-color: #0e140e;
+    color: #e8f5e9;
+    box-shadow:
+        0 0 8px rgba(129, 199, 132, 0.25),
+        inset 0 2px 5px rgba(0, 0, 0, 0.6);
+}
+
+/* Seletor de sintomas */
+select#sintomas {
+    border-left: 4px solid #e0c068;
+    cursor: pointer;
+}
+
+/* =========================================================
+   BOTÕES (Teclas / Comandos de Sistema)
+   ========================================================= */
+
+button {
+    width: 100%;
+    padding: 13px 16px;
+
+    background-color: #243325;
+    color: #c8e6c9;
+
+    border: 2px solid #6c8c6d;
+    border-top-color: #95b896;
+    border-left-color: #95b896;
+
+    text-transform: uppercase;
+    font-family: inherit;
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+
+    cursor: pointer;
+    margin-top: 10px;
+
+    box-shadow: 3px 3px 0px #080a08;
+    transition: all 0.15s ease;
+}
+
+button:hover {
+    background-color: #324a33;
+    color: #ffffff;
+    border-color: #a5d6a7;
+    box-shadow:
+        3px 3px 0px #080a08,
+        0 0 10px rgba(129, 199, 132, 0.3);
+}
+
+button:active {
+    background-color: #1b261c;
+    border-top-color: #4c664d;
+    border-left-color: #4c664d;
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #080a08;
+}
+
+/* =========================================================
+   LISTAGEM DE TRIAGEM, FILA E MEDICAÇÕES
+   ========================================================= */
+
+#lista div,
+#triagens div,
+#fila div,
+#estoque div {
+    background-color: #111611;
+    color: #c8e6c9;
+
+    padding: 14px;
+    margin-bottom: 12px;
+
+    border: 1px solid #394d3a;
+    border-left: 4px solid #76a378;
+
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+    transition: background-color 0.2s, border-left-color 0.2s;
+}
+
+#lista div:hover,
+#triagens div:hover,
+#fila div:hover {
+    background-color: #171f17;
+    border-left-color: #ffd54f;
+}
+
+/* =========================================================
+   LINHAS DIVISÓRIAS
+   ========================================================= */
+
+hr {
+    border: 0;
+    border-top: 1px dashed #486149;
+    margin: 20px 0;
+}
+
+/* =========================================================
+   RESULTADO DE RISCO (Aviso de Terminal)
+   ========================================================= */
+
+#resultadoRisco {
+    font-weight: bold;
+    text-align: center;
+
+    padding: 14px;
+    margin: 18px 0;
+
+    background-color: #0b0e0b;
+    border: 1px solid #4c664d;
+
+    min-height: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* =========================================================
+   STATUS DE RISCO
+   ========================================================= */
+
+/* Seguro — Fósforo Verde */
+.risco-verde {
+    color: #81c784 !important;
+    border-color: #4caf50 !important;
+    background-color: #112112 !important;
+    box-shadow: inset 0 0 12px rgba(76, 175, 80, 0.2) !important;
+}
+
+/* Atenção — Âmbar / Monocromático Clássico */
+.risco-amarelo {
+    color: #ffd54f !important;
+    border-color: #ffb300 !important;
+    background-color: #211d0e !important;
+    box-shadow: inset 0 0 12px rgba(255, 179, 0, 0.2) !important;
+}
+
+/* Grave — Alerta Vermelho de Sistema */
+.risco-vermelho {
+    color: #ff6b6b !important;
+    border-color: #e53935 !important;
+    background-color: #240e0e !important;
+    box-shadow: inset 0 0 16px rgba(229, 57, 53, 0.3) !important;
+    animation: crt-alert 1.4s infinite;
+}
+
+@keyframes crt-alert {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.72;
+    }
+}
+
+/* =========================================================
+   INPUT DE ARQUIVO
+   ========================================================= */
+
+input[type="file"] {
+    background-color: #0e120e;
+    border: 1px dashed #5d7a5e;
+    padding: 10px;
+    color: #8fb390;
+    font-size: 12px;
+}
+
+/* =========================================================
+   EFEITO DE SCANLINES (MONITOR CRT ANTIGO)
+   ========================================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.22) 3px,
+        rgba(0, 0, 0, 0.22) 4px
+    );
+
+    pointer-events: none;
+    z-index: 100;
+}
+/* =========================================================
+   NAVEGAÇÃO EM ABAS (TODAS AS PÁGINAS)
+   ========================================================= */
+
+.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #486149;
+}
+
+.nav-tab {
+    flex: 1 1 auto;
+    text-align: center;
+    text-decoration: none;
+    background-color: #111611;
+    color: #9be89e;
+    border: 1px solid #4c664d;
+    padding: 8px 10px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0px #080a08;
+    transition: all 0.15s ease;
+}
+
+.nav-tab:hover {
+    background-color: #243325;
+    color: #ffffff;
+    border-color: #a5d6a7;
+}
+
+.nav-tab.active {
+    background-color: #263627;
+    color: #ffd54f;
+    border-color: #ffd54f;
+    box-shadow: inset 0 0 8px rgba(255, 213, 79, 0.2);
+}
+
+.nav-tab-tv {
+    color: #e0c068;
+    border-color: #6e6238;
+}
+
+.nav-tab-tv:hover {
+    border-color: #ffd54f;
+    color: #ffd54f;
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Almoxarifado — Estoque de Medicação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container">
+    <nav class="nav-tabs" aria-label="Navegação do sistema">
+      <a class="nav-tab" href="atendimento.html">Atendimento</a>
+      <a class="nav-tab" href="triagem.html">Triagem</a>
+      <a class="nav-tab" href="medico.html">Médico</a>
+      <a class="nav-tab" href="medicacoes.html">Medicações</a>
+      <a class="nav-tab" href="alta.html">Alta</a>
+      <a class="nav-tab active" href="almoxarifado.html">Almoxarifado</a>
+      <a class="nav-tab nav-tab-tv" href="tv.html" target="_blank">TV</a>
+    </nav>
+
+    <h2>Almoxarifado / Estoque de Medicação</h2>
+
+    <h3>Entrada de Medicação</h3>
+    <input type="text" id="emNome" placeholder="Nome da medicação (ex: Paracetamol 750mg)">
+    <input type="number" id="emQtd" placeholder="Quantidade" min="1" value="10">
+
+    <select id="emUnidade">
+      <option value="comprimidos">Comprimidos</option>
+      <option value="cápsulas">Cápsulas</option>
+      <option value="frascos">Frascos</option>
+      <option value="ampolas">Ampolas</option>
+      <option value="unidades">Unidades</option>
+    </select>
+
+    <select id="emCategoria">
+      <option value="Analgésico/Antipirético">Analgésico / Antipirético</option>
+      <option value="Antibiótico">Antibiótico</option>
+      <option value="Anti-inflamatório">Anti-inflamatório</option>
+      <option value="Solução">Solução</option>
+      <option value="Geral">Geral</option>
+    </select>
+
+    <button type="button" onclick="darEntrada()">Salvar no Estoque</button>
+
+    <hr>
+
+    <h3>Estoque de Medicações</h3>
+    <input type="text" id="buscaMed" placeholder="Buscar medicação..." oninput="filtrarEstoque()">
+    <button type="button" onclick="carregarEstoque()">Atualizar Estoque</button>
+
+    <div id="estoque">Carregando estoque...</div>
+  </div>
+
+  <script>
+    let estoqueGlobal = [];
+
+    function carregarEstoque() {
+      fetch("/estoque")
+        .then(async r => {
+          const data = await r.json();
+          if (!r.ok) throw new Error(data.erro || "Erro ao carregar estoque");
+          return data;
+        })
+        .then(data => {
+          estoqueGlobal = Array.isArray(data) ? data : [];
+          renderizarEstoque(estoqueGlobal);
+        })
+        .catch(err => {
+          document.getElementById("estoque").innerHTML = `<div>Erro: ${err.message}</div>`;
+        });
+    }
+
+    function filtrarEstoque() {
+      const termo = document.getElementById("buscaMed").value.trim().toLowerCase();
+      if (!termo) {
+        renderizarEstoque(estoqueGlobal);
+        return;
+      }
+
+      const filtrados = estoqueGlobal.filter(m =>
+        (m.nome || "").toLowerCase().includes(termo) ||
+        (m.categoria || "").toLowerCase().includes(termo)
+      );
+      renderizarEstoque(filtrados);
+    }
+
+    function renderizarEstoque(lista) {
+      const div = document.getElementById("estoque");
+      if (!lista.length) {
+        div.innerHTML = "<div>Nenhuma medicação no estoque.</div>";
+        return;
+      }
+
+      div.innerHTML = "";
+      lista.forEach(m => {
+        const item = document.createElement("div");
+
+        const titulo = document.createElement("b");
+        titulo.textContent = m.nome;
+
+        const cat = document.createElement("span");
+        cat.textContent = ` (${m.categoria || "Geral"})`;
+
+        const br1 = document.createElement("br");
+
+        const qtdLabel = document.createElement("b");
+        qtdLabel.textContent = "Quantidade: ";
+
+        const qtdVal = document.createTextNode(`${m.quantidade} ${m.unidade || "unidades"}`);
+        const br2 = document.createElement("br");
+
+        const btnMais10 = document.createElement("button");
+        btnMais10.type = "button";
+        btnMais10.textContent = "+10";
+        btnMais10.onclick = () => alterarQtd(m.id, 10);
+
+        const btnMenos1 = document.createElement("button");
+        btnMenos1.type = "button";
+        btnMenos1.textContent = "-1";
+        btnMenos1.onclick = () => alterarQtd(m.id, -1);
+
+        const btnRemover = document.createElement("button");
+        btnRemover.type = "button";
+        btnRemover.textContent = "Remover";
+        btnRemover.onclick = () => removerMedicamento(m.id, m.nome);
+
+        item.append(titulo, cat, br1, qtdLabel, qtdVal, br2, btnMais10, btnMenos1, btnRemover);
+        div.appendChild(item);
+      });
+    }
+
+    function darEntrada() {
+      const nome = document.getElementById("emNome").value.trim();
+      const quantidade = parseInt(document.getElementById("emQtd").value, 10);
+      const unidade = document.getElementById("emUnidade").value;
+      const categoria = document.getElementById("emCategoria").value;
+
+      if (!nome) {
+        alert("Informe o nome da medicação.");
+        return;
+      }
+      if (!quantidade || quantidade <= 0) {
+        alert("Informe uma quantidade válida.");
+        return;
+      }
+
+      fetch("/estoque", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ nome, quantidade, unidade, categoria })
+      })
+        .then(async r => {
+          const data = await r.json();
+          if (!r.ok) throw new Error(data.erro || "Erro ao salvar");
+          return data;
+        })
+        .then(data => {
+          alert(data.mensagem || "Estoque atualizado.");
+          document.getElementById("emNome").value = "";
+          document.getElementById("emQtd").value = "10";
+          carregarEstoque();
+        })
+        .catch(err => alert("Erro ao salvar no estoque: " + err.message));
+    }
+
+    function alterarQtd(id, delta) {
+      fetch(`/estoque/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ quantidade: delta })
+      })
+        .then(async r => {
+          const data = await r.json();
+          if (!r.ok) throw new Error(data.erro || "Erro ao atualizar quantidade");
+          return data;
+        })
+        .then(() => carregarEstoque())
+        .catch(err => alert("Erro ao atualizar quantidade: " + err.message));
+    }
+
+    function removerMedicamento(id, nome) {
+      if (!confirm(`Remover "${nome}" do estoque?`)) return;
+
+      fetch(`/estoque/${id}`, { method: "DELETE" })
+        .then(async r => {
+          const data = await r.json();
+          if (!r.ok) throw new Error(data.erro || "Erro ao remover");
+          return data;
+        })
+        .then(() => carregarEstoque())
+        .catch(err => alert("Erro ao remover medicação: " + err.message));
+    }
+
+    carregarEstoque();
+  </script>
+</body>
+
+</html>

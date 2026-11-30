@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+    <nav class="nav-tabs" aria-label="Navegação do sistema">
+      <a class="nav-tab" href="atendimento.html">Atendimento</a>
+      <a class="nav-tab" href="triagem.html">Triagem</a>
+      <a class="nav-tab" href="medico.html">Médico</a>
+      <a class="nav-tab" href="medicacoes.html">Medicações</a>
+      <a class="nav-tab" href="alta.html">Alta</a>
+      <a class="nav-tab" href="almoxarifado.html">Almoxarifado</a>
+      <a class="nav-tab nav-tab-tv" href="tv.html" target="_blank">TV</a>
+    </nav>
+
+        <h2>Painel Médico</h2>
+
+        <h3>Pacientes aguardando atendimento</h3>
+        <div id="fila"></div>
+
+        <hr>
+
+        <h3>Consulta</h3>
+
+        <input id="pacienteId" type="hidden">
+        <input id="paciente" placeholder="Paciente" readonly>
+        <input id="diagnostico" placeholder="Diagnóstico">
+        <input id="medicacao" placeholder="Medicação">
+        <input id="obs" placeholder="Observação">
+
+        <button type="button" onclick="salvarConsulta()">Salvar Consulta</button>
+        <button type="button" onclick="darAlta()">Dar Alta</button>
+
+        <hr>
+
+        <h3>Estoque</h3>
+        <div id="estoque"></div>
+    </div>
+
+    <script>
+        function carregarFila() {
+            fetch("/fila-medico")
+                .then(r => r.json())
+                .then(data => {
+                    const div = document.getElementById("fila");
+                    div.innerHTML = "";
+
+                    if (!data.length) {
+                        div.innerHTML = "<div>Nenhum paciente na fila médica.</div>";
+                        return;
+                    }
+
+                    data.forEach(p => {
+                        div.innerHTML += `
+                            <div>
+                                <b>${p.nome}</b><br>
+                                Sintoma: ${p.sintomas}<br>
+                                Temperatura: ${p.temperatura ?? "-"}<br>
+                                Risco: ${p.risco}<br>
+                                <button type="button" onclick="atender(${p.id})">Atender</button>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        function atender(id) {
+            fetch("/chamar-medico/" + id, {
+                method: "PUT"
+            })
+            .then(r => r.json())
+            .then(p => {
+                document.getElementById("pacienteId").value = p.id;
+                document.getElementById("paciente").value = p.nome;
+                alert("Paciente em consulta");
+                carregarFila();
+            });
+        }
+
+        function salvarConsulta() {
+            const paciente = document.getElementById("paciente").value.trim();
+            if (!paciente) {
+                alert("Selecione um paciente antes de salvar a consulta.");
+                return;
+            }
+
+            fetch("/consulta", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    pacienteId: document.getElementById("pacienteId").value,
+                    paciente,
+                    diagnostico: document.getElementById("diagnostico").value,
+                    medicacao: document.getElementById("medicacao").value,
+                    obs: document.getElementById("obs").value
+                })
+            })
+            .then(r => r.json())
+            .then(() => {
+                alert("Consulta salva e estoque atualizado");
+                limpar();
+                carregarEstoque();
+                carregarFila();
+            });
+        }
+
+        function darAlta() {
+            const paciente = document.getElementById("paciente").value.trim();
+            if (!paciente) {
+                alert("Selecione um paciente antes de dar alta.");
+                return;
+            }
+
+            fetch("/alta", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    pacienteId: document.getElementById("pacienteId").value,
+                    paciente,
+                    diagnostico: document.getElementById("diagnostico").value,
+                    observacao: document.getElementById("obs").value
+                })
+            })
+            .then(r => r.json())
+            .then(() => {
+                alert("Paciente enviado para alta");
+                limpar();
+                carregarFila();
+            });
+        }
+
+        function carregarEstoque() {
+            fetch("/estoque")
+                .then(r => r.json())
+                .then(data => {
+                    const div = document.getElementById("estoque");
+                    div.innerHTML = "";
+
+                    data.forEach(m => {
+                        div.innerHTML += `<div><b>${m.nome}:</b> ${m.quantidade}</div>`;
+                    });
+                });
+        }
+
+        function limpar() {
+            document.getElementById("pacienteId").value = "";
+            document.getElementById("paciente").value = "";
+            document.getElementById("diagnostico").value = "";
+            document.getElementById("medicacao").value = "";
+            document.getElementById("obs").value = "";
+        }
+
+        carregarFila();
+        carregarEstoque();
+    </script>
+</body>
+</html>

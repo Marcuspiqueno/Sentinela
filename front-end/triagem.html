@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triagem</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+    <nav class="nav-tabs" aria-label="Navegação do sistema">
+      <a class="nav-tab" href="atendimento.html">Atendimento</a>
+      <a class="nav-tab" href="triagem.html">Triagem</a>
+      <a class="nav-tab" href="medico.html">Médico</a>
+      <a class="nav-tab" href="medicacoes.html">Medicações</a>
+      <a class="nav-tab" href="alta.html">Alta</a>
+      <a class="nav-tab" href="almoxarifado.html">Almoxarifado</a>
+      <a class="nav-tab nav-tab-tv" href="tv.html" target="_blank">TV</a>
+    </nav>
+
+        <h2>Triagem Hospitalar</h2>
+
+        <button type="button" onclick="window.open('tv.html', '_blank')">
+            Abrir Tela da TV
+        </button>
+
+        <button type="button" onclick="carregarPacientes()">
+            Atualizar Lista
+        </button>
+
+        <h3>Pacientes aguardando triagem</h3>
+        <div id="fila"></div>
+
+        <hr>
+
+        <h3>Dados da triagem</h3>
+
+        <input id="pacienteId" type="hidden">
+        <input id="nome" placeholder="Nome" readonly>
+
+        <select id="sintomas">
+            <option value="">Sintoma</option>
+            <option value="febre">Febre</option>
+            <option value="tosse">Tosse</option>
+            <option value="falta_ar">Falta de ar</option>
+            <option value="dor_peito">Dor no peito</option>
+            <option value="dor_cabeca">Dor de cabeça</option>
+            <option value="vomito">Vômito</option>
+            <option value="diarreia">Diarreia</option>
+            <option value="calafrios">Calafrios</option>
+            <option value="outros">Outros</option>
+        </select>
+
+        <input id="temperatura" type="number" step="0.1" placeholder="Temperatura">
+        <input id="alergia" placeholder="Alergia">
+
+        <button type="button" onclick="salvarTriagem()">Salvar Triagem</button>
+    </div>
+
+    <script>
+        function carregarPacientes() {
+            fetch("/pacientes-triagem")
+                .then(r => r.json())
+                .then(data => {
+                    const div = document.getElementById("fila");
+                    div.innerHTML = "";
+
+                    if (!data.length) {
+                        div.innerHTML = "<div>Nenhum paciente aguardando triagem.</div>";
+                        return;
+                    }
+
+                    data.forEach(p => {
+                        div.innerHTML += `
+                            <div>
+                                <b>${p.nome}</b><br>
+                                CPF: ${p.cpf}<br>
+                                Tipo: ${p.tipo}<br>
+                                <button type="button" onclick="chamar(${p.id})">Atender</button>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        function chamar(id) {
+            fetch("/chamar-triagem/" + id, {
+                method: "PUT"
+            })
+            .then(r => r.json())
+            .then(p => {
+                document.getElementById("pacienteId").value = p.id;
+                document.getElementById("nome").value = p.nome;
+                alert("Paciente chamado para triagem");
+                carregarPacientes();
+            });
+        }
+
+        function salvarTriagem() {
+            const nome = document.getElementById("nome").value.trim();
+            if (!nome) {
+                alert("Selecione/chame um paciente primeiro.");
+                return;
+            }
+
+            fetch("/triagem", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    pacienteId: document.getElementById("pacienteId").value,
+                    nome,
+                    sintomas: document.getElementById("sintomas").value,
+                    temperatura: Number(document.getElementById("temperatura").value),
+                    alergia: document.getElementById("alergia").value
+                })
+            })
+            .then(r => r.json())
+            .then(() => {
+                alert("Triagem enviada para o médico");
+                limpar();
+                carregarPacientes();
+            });
+        }
+
+        function limpar() {
+            document.getElementById("pacienteId").value = "";
+            document.getElementById("nome").value = "";
+            document.getElementById("sintomas").value = "";
+            document.getElementById("temperatura").value = "";
+            document.getElementById("alergia").value = "";
+        }
+
+        carregarPacientes();
+    </script>
+</body>
+</html>

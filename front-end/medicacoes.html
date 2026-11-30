@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicações</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+   <div class="container">
+    <nav class="nav-tabs" aria-label="Navegação do sistema">
+      <a class="nav-tab" href="atendimento.html">Atendimento</a>
+      <a class="nav-tab" href="triagem.html">Triagem</a>
+      <a class="nav-tab" href="medico.html">Médico</a>
+      <a class="nav-tab" href="medicacoes.html">Medicações</a>
+      <a class="nav-tab" href="alta.html">Alta</a>
+      <a class="nav-tab" href="almoxarifado.html">Almoxarifado</a>
+      <a class="nav-tab nav-tab-tv" href="tv.html" target="_blank">TV</a>
+    </nav>
+
+        <h2>Medicações Aplicadas</h2>
+        <div id="lista"></div>
+        <hr>
+        <h2>Estoque de Remédios</h2>
+        <div id="estoque"></div>
+    </div>
+    <script>
+        // CONSULTAS
+        fetch("/medicacoes")
+            .then(r => r.json())
+            .then(data => {
+                const div = document.getElementById("lista");
+                div.innerHTML = "";
+                data.forEach(m => {
+                    div.innerHTML += `
+                        <div>
+                            <b>Paciente:</b> ${m.paciente}<br>
+                            <b>Diagnóstico:</b> ${m.diagnostico}<br>
+                            <b>Medicação:</b> ${m.medicacao}<br>
+                            <hr>
+                        </div>
+                    `;
+                });
+            });
+
+        // ESTOQUE
+        fetch("/estoque")
+            .then(r => r.json())
+            .then(data => {
+                const div = document.getElementById("estoque");
+                div.innerHTML = "";
+                data.forEach(m => {
+                    div.innerHTML += `
+                        <div>
+                            <b>Remédio:</b> ${m.nome}<br>
+                            <b>Quantidade:</b> ${m.quantidade}<br>
+                            <hr>
+                        </div>
+                    `;
+                });
+            });
+    </script>
+</body>
+
+</html>
